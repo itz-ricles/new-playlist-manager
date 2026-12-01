@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Playlist Manager | Arrays in C++</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>&#9835; Music Playlist Manager</h1>
+
+  </header>
+
+  <main>
+    <section class="card now">
+      <div class="np-top">
+        <div class="np-label">Now playing</div>
+        <button id="repeatBtn" class="secondary small" aria-pressed="false">&#8635; Repeat: Off</button>
+      </div>
+      <div id="npTitle" class="np-title">Nothing yet</div>
+      <div id="npMeta" class="np-meta">Add a song or load the sample playlist.</div>
+      <div class="progress"><div id="barFill"></div></div>
+      <div id="npTime" class="np-time">0:00 / 0:00</div>
+      <div class="np-controls">
+        <button id="prevBtn" class="secondary">&#9664; Previous</button>
+        <button id="playBtn">&#9654; Play</button>
+        <button id="nextBtn" class="secondary">Next &#9654;</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Add a song</h2>
+      <div class="form">
+        <div class="fields">
+          
+          <label>Music file (optional) <input id="file" type="file" accept="audio/*"></label>
+        </div>
+        <div class="row">
+          <button id="addBtn">Add to end</button>
+          <button id="nextUpBtn" class="secondary">Play next</button>
+        </div>
+      </div>
+      <p class="hint">The length is added automatically. With a music file it is read from the file. Without one, a melody is composed in code and its length is worked out for you.</p>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Playlist <span id="counter"></span></h2>
+        <div class="tools">
+          <input id="search" placeholder="Find title or artist">
+          <button id="findBtn" class="secondary">Find</button>
+          <button id="shuffleBtn" class="secondary">Shuffle</button>
+          <button id="sampleBtn" class="secondary">Load sample</button>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>No.</th><th>Title</th><th>Artist</th><th>Length</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
